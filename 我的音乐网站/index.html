@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keio-07</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 基础样式确保页面正常显示 */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f0f2f5;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .player {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        
+        #cover {
+            width: 220px;
+            height: 220px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid #f0f0f0;
+        }
+        
+        #title {
+            font-size: 24px;
+            margin: 10px 0 5px 0;
+            color: #333;
+        }
+        
+        #artist {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        .controls button {
+            padding: 12px 25px;
+            margin: 0 8px;
+            font-size: 18px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .controls button:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .volume {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        #volume {
+            width: 150px;
+        }
+        
+        .playlist {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .playlist h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        #songList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        #songList li {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        #songList li:hover {
+            background: #f9f9f9;
+            transform: translateX(5px);
+        }
+        
+        #songList li::before {
+            content: "🎵";
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .tips {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .tips p {
+            margin-top: 0;
+            font-weight: bold;
+            color: #1565C0;
+        }
+        
+        ol {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #d63384;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            .controls button {
+                padding: 10px 15px;
+                margin: 0 5px;
+                font-size: 16px;
+            }
+            
+            #cover {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎵 <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的音乐播放器</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 基础样式确保页面正常显示 */
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f0f2f5;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .player {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        
+        #cover {
+            width: 220px;
+            height: 220px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            object-fit: cover;
+            border: 3px solid #f0f0f0;
+        }
+        
+        #title {
+            font-size: 24px;
+            margin: 10px 0 5px 0;
+            color: #333;
+        }
+        
+        #artist {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        .controls button {
+            padding: 12px 25px;
+            margin: 0 8px;
+            font-size: 18px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .controls button:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .volume {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        #volume {
+            width: 150px;
+        }
+        
+        .playlist {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .playlist h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        
+        #songList {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        #songList li {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        #songList li:hover {
+            background: #f9f9f9;
+            transform: translateX(5px);
+        }
+        
+        #songList li::before {
+            content: "🎵";
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .tips {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .tips p {
+            margin-top: 0;
+            font-weight: bold;
+            color: #1565C0;
+        }
+        
+        ol {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            color: #d63384;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            .controls button {
+                padding: 10px 15px;
+                margin: 0 5px;
+                font-size: 16px;
+            }
+            
+            #cover {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎵 Keio-07 Music</h1>
+    
+    <div class="player">
+        <img id="cover" src="https://picsum.photos/300" alt="专辑封面">
+        <h2 id="title">请选择歌曲</h2>
+        <p id="artist">--</p>
+        
+        <div class="controls">
+            <button onclick="prevSong()">⏮ 上一</h1>
+    
+    <div class="player">
+        <img id="cover" src="https://picsum.photos/300" alt="专辑封面">
+        <h2 id="title">请选择歌曲</h2>
+        <p id="artist">--</p>
+        
+        <div class="controls">
+            <button onclick="prevSong()">⏮ 上一
